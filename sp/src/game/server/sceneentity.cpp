@@ -5117,8 +5117,13 @@ void CSceneManager::RemoveActorFromScenes( CBaseFlex *pActor, bool bInstancedOnl
 			}
 
 			//attempt to improve mod stability
-			//LocalScene_Printf( "%s : removed for '%s'\n", STRING( pScene->m_iszSceneFile ), pActor ? pActor->GetDebugName() : "NULL" );
-			//pScene->CancelPlayback();
+			//we DON'T want to cancel because of an actor's death, however we call this same code to make alyx stop her "blocking face with hand" scene
+			//if bInstancedOnly is true at this point in the loop, then that should always mean we're looking at an instanced scene such as that one
+			if (bInstancedOnly)
+			{
+				LocalScene_Printf( "%s : removed for '%s'\n", STRING( pScene->m_iszSceneFile ), pActor ? pActor->GetDebugName() : "NULL" );
+				pScene->CancelPlayback();
+			}
 		}
 
 	}
