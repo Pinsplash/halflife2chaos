@@ -146,6 +146,8 @@ void CNPC_BaseScanner::Spawn(void)
 	m_flFlyNoiseBase = random->RandomFloat( 0, M_PI );
 
 	m_flNextAttack = gpGlobals->curtime;
+
+	BaseClass::Spawn();
 }
 
 //-----------------------------------------------------------------------------
