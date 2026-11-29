@@ -3010,10 +3010,10 @@ void CHL2_Player::StartGame()
 		if (pScene)
 		{
 			variant_t param;
-			param.SetString(MAKE_STRING("OnTrigger3 citizen_raid_doorblocker,StopScripting,,8.5,-1"));
+			param.SetString(MAKE_STRING("OnTrigger3 citizen_raid_doorblocker,StopScripting,,13,-1"));
 			pScene->AcceptInput("AddOutput", this, this, param, 0);
 			//go back to scripting after the shot so player can't push the NPC around
-			param.SetString(MAKE_STRING("OnTrigger3 citizen_raid_doorblocker,StartScripting,,14,-1"));
+			param.SetString(MAKE_STRING("OnTrigger3 citizen_raid_doorblocker,StartScripting,,20,-1"));
 			pScene->AcceptInput("AddOutput", this, this, param, 0);
 
 		}
