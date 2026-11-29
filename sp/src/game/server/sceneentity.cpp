@@ -3827,8 +3827,8 @@ void CSceneEntity::FindNamedEntity( const char *name, CUtlVector<CBaseEntity*> &
 		list.AddToTail(pEnt);
 		return;
 	}
-	//this function did not originally have a check for !activator, but i've found that scenes using !activator
-	//are not working after the recent changes, and this check feels like a very obvious solution
+	//!activator was originally handled by the !targetX branches calling FindNamedTarget
+	//now we have to do that here
 	if (!stricmp(evalname, "!activator"))
 	{
 		list.AddToTail(m_hActivator);
