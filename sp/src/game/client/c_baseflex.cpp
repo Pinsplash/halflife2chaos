@@ -1699,7 +1699,7 @@ void C_BaseFlex::ProcessSceneEvents( bool bFlexEvents )
 
 	// slowly decay to netural expression
 
-	if ( bFlexEvents )
+	if (bFlexEvents && gpGlobals->frametime != 0)
 	{
 		for ( LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 		{
