@@ -644,7 +644,7 @@ CON_COMMAND(chaos_domustkilldeath2, "")
 }
 void DisplayGeneratedCC()
 {
-	CBaseEntity* pCC = (CBaseEntity*)CreateEntityByName("color_correction");
+	CBaseEntity* pCC = CreateEntityByName("color_correction");
 	if (pCC)
 	{
 		pCC->SetAbsOrigin(vec3_origin);
@@ -1061,7 +1061,7 @@ Vector CHL2_Player::RotatedOffset(Vector vecOffset, bool bNoVertical)
 	VectorRotate(vecOffset, angEye, vecBarrelPos);
 	return vecBarrelPos + GetAbsOrigin();
 
-	//CBaseEntity *pBarrel = (CBaseEntity *)CreateEntityByName("prop_physics");
+	//CBaseEntity *pBarrel = CreateEntityByName("prop_physics");
 	//pBarrel->SetModel("models/props_c17/oildrum001_explosive.mdl");
 
 	/*pBarrel->SetParent(pPlayer);
@@ -2748,7 +2748,7 @@ void CHL2_Player::StartGame()
 	else if (!Q_strcmp(pMapName, "d1_trainstation_04"))
 	{
 		//make new filter entity and apply it to the trigger
-		CBaseEntity* pFilter = (CBaseEntity*)CreateEntityByName("filter_activator_name");
+		CBaseEntity* pFilter = CreateEntityByName("filter_activator_name");
 		if (pFilter)
 		{
 			pFilter->KeyValue("filtername", "alyx");
@@ -2805,7 +2805,7 @@ void CHL2_Player::StartGame()
 			};
 			for (int i = 0; i < 12; i++)
 			{
-				CBaseEntity* pItem = (CBaseEntity*)CreateEntityByName(strWeapons[i]);
+				CBaseEntity* pItem = CreateEntityByName(strWeapons[i]);
 				if (pItem)
 				{
 					pItem->SetAbsOrigin(vecOrigin);
@@ -2853,7 +2853,7 @@ void CHL2_Player::StartGame()
 	else if (g_bGoBackLevel && completed_coast08.GetBool() && !Q_strcmp(pMapName, "d2_coast_07"))
 	{
 		Vector vecOrigin = Vector(3008, 5184, 1572);
-		CBaseEntity* pItem = (CBaseEntity*)CreateEntityByName("item_suit");
+		CBaseEntity* pItem = CreateEntityByName("item_suit");
 		if (pItem)
 		{
 			pItem->SetAbsOrigin(vecOrigin);
@@ -2913,7 +2913,7 @@ void CHL2_Player::StartGame()
 		CBaseEntity* pCycle = gEntList.FindEntityByClassname(NULL, "cycler");
 		if (pCycle)
 		{
-			CBaseEntity* pAdv = (CBaseEntity*)CreateEntityByName("npc_advisor");
+			CBaseEntity* pAdv = CreateEntityByName("npc_advisor");
 			if (pAdv)
 			{
 				pAdv->SetAbsOrigin(pCycle->GetAbsOrigin());
@@ -2934,7 +2934,7 @@ void CHL2_Player::StartGame()
 		CBaseEntity* pCycle = gEntList.FindEntityByClassname(NULL, "cycler");
 		if (pCycle)
 		{
-			CBaseEntity* pAdv = (CBaseEntity*)CreateEntityByName("npc_advisor");
+			CBaseEntity* pAdv = CreateEntityByName("npc_advisor");
 			if (pAdv)
 			{
 				pAdv->SetAbsOrigin(pCycle->GetAbsOrigin());
@@ -2991,7 +2991,7 @@ void CHL2_Player::StartGame()
 		CBaseEntity* pCycle = gEntList.FindEntityByClassname(NULL, "cycler");
 		if (pCycle)
 		{
-			CBaseEntity* pAdv = (CBaseEntity*)CreateEntityByName("npc_advisor");
+			CBaseEntity* pAdv = CreateEntityByName("npc_advisor");
 			if (pAdv)
 			{
 				pAdv->SetAbsOrigin(pCycle->GetAbsOrigin());
@@ -3012,7 +3012,7 @@ void CHL2_Player::StartGame()
 		CBaseEntity* pCycle = gEntList.FindEntityByClassname(NULL, "cycler");
 		if (pCycle)
 		{
-			CBaseEntity* pAdv = (CBaseEntity*)CreateEntityByName("npc_advisor");
+			CBaseEntity* pAdv = CreateEntityByName("npc_advisor");
 			if (pAdv)
 			{
 				pAdv->SetAbsOrigin(pCycle->GetAbsOrigin());
@@ -3729,7 +3729,7 @@ void CHL2_Player::CheatImpulseCommands(int iImpulse)
 		//Cheat to create a dynamic resupply item
 		Vector vecForward;
 		AngleVectors(EyeAngles(), &vecForward);
-		CBaseEntity* pItem = (CBaseEntity*)CreateEntityByName("item_dynamic_resupply");
+		CBaseEntity* pItem = CreateEntityByName("item_dynamic_resupply");
 		if (pItem)
 		{
 			Vector vecOrigin = GetAbsOrigin() + vecForward * 256 + Vector(0, 0, 64);
@@ -7258,7 +7258,7 @@ CBaseEntity* CChaosEffect::ChaosSpawnVehicle(const char* className, string_t str
 	vecForward.z = 0;
 	vecForward.NormalizeInPlace();//This will always give back some actual XY numbers because the camera is actually limited to 89 degrees up or down, not 90
 	//then again something weird COULD happen to set the angle to straight 90 up/down, but idk what that would be
-	CBaseEntity* pVehicle = (CBaseEntity*)CreateEntityByName(className);
+	CBaseEntity* pVehicle = CreateEntityByName(className);
 	if (pVehicle)
 	{
 		Vector vecOrigin = pPlayer->GetAbsOrigin() + vecForward * flDistAway + Vector(0, 0, flExtraHeight);
@@ -7301,7 +7301,7 @@ bool CChaosEffect::ChaosSpawnWeapon(const char* className, string_t strActualNam
 {
 	if (m_CratePos != vec3_origin)
 	{
-		CBaseEntity* pWeapon = (CBaseEntity*)CreateEntityByName(className);
+		CBaseEntity* pWeapon = CreateEntityByName(className);
 		if (pWeapon)
 			pWeapon->SetAbsOrigin(m_CratePos);
 		else
@@ -7324,7 +7324,7 @@ bool CChaosEffect::ChaosSpawnWeapon(const char* className, string_t strActualNam
 		{
 			if (iCount)
 			{
-				CBaseEntity* pAmmo = (CBaseEntity*)CreateEntityByName(strAmmoClass);
+				CBaseEntity* pAmmo = CreateEntityByName(strAmmoClass);
 				if (pAmmo)
 				{
 					pAmmo->SetAbsOrigin(m_CratePos);
@@ -7335,7 +7335,7 @@ bool CChaosEffect::ChaosSpawnWeapon(const char* className, string_t strActualNam
 			}
 			if (iCount2)
 			{
-				CBaseEntity* pAmmo = (CBaseEntity*)CreateEntityByName(strAmmoClass2);
+				CBaseEntity* pAmmo = CreateEntityByName(strAmmoClass2);
 				if (pAmmo)
 				{
 					pAmmo->SetAbsOrigin(m_CratePos);
@@ -8950,7 +8950,7 @@ int CE_NPC_Spam::PickRandomClass(int iNode)
 }
 void CE_NPC_Spam::SpawnNPC(Vector vPos, int iNPCType)
 {
-	CBaseEntity* pNPC = (CBaseEntity*)CreateEntityByName(m_sSpawnNPCs[iNPCType]);
+	CBaseEntity* pNPC = CreateEntityByName(m_sSpawnNPCs[iNPCType]);
 	Assert(pNPC);
 	pNPC->SetAbsOrigin(vPos);
 	pNPC->KeyValue("targetname", m_sTargetname);
