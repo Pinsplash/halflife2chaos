@@ -4750,41 +4750,8 @@ void CInstancedSceneEntity::DoThink( float frametime )
 // Input  : *name - 
 // Output : CBaseFlex
 //-----------------------------------------------------------------------------
-/*
-CBaseFlex* CInstancedSceneEntity::FindNamedActorString(const char* name)
-{
-	if (m_pScene->GetNumActors() == 1 || stricmp(name, "!self") == 0)
-	{
-		if (m_hOwner != NULL)
-		{
-			CBaseFlex* pFlex = m_hOwner->MyBaseFlexPointer();
-			if (pFlex)
-			{
-				return pFlex;
-			}
-		}
-	}
-	return BaseClass::FindNamedActorString(name);
-}
-*/
-/*
-CBaseFlex* CInstancedSceneEntity::FindNamedActorInt(int index)
-{
-	//breakpoint is to see if this is called ever. remove this comment when it is hit.
-	if (m_pScene->GetNumActors() == 1 && m_hOwner)
-	{
-		CBaseFlex* pFlex = m_hOwner->MyBaseFlexPointer();
-		if (pFlex)
-			return pFlex;
-	}
-	CUtlVector<CBaseEntity*> vEntList;
-	BaseClass::FindNamedActorInt(index, vEntList);
-	return vEntList[0]->MyBaseFlexPointer();
-}
-*/
 void CInstancedSceneEntity::FindNamedActorInt(int index, CUtlVector<CBaseEntity*>& list)
 {
-	//breakpoint is to see if this is called ever. remove this comment when it is hit.
 	if (m_pScene->GetNumActors() == 1 && m_hOwner)
 	{
 		CBaseFlex* pFlex = m_hOwner->MyBaseFlexPointer();

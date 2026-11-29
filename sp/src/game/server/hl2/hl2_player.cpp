@@ -3015,7 +3015,6 @@ void CHL2_Player::StartGame()
 			//go back to scripting after the shot so player can't push the NPC around
 			param.SetString(MAKE_STRING("OnTrigger3 citizen_raid_doorblocker,StartScripting,,20,-1"));
 			pScene->AcceptInput("AddOutput", this, this, param, 0);
-
 		}
 	}
 	//advisor model, same as breen 01
