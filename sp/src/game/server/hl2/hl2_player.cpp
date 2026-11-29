@@ -3003,6 +3003,21 @@ void CHL2_Player::StartGame()
 			}
 		}
 	}
+	//take scripting flag off this NPC at the correct point so it will shoot at scanner
+	else if (!Q_strcmp(pMapName, "ep1_c17_02b"))
+	{
+		CBaseEntity* pScene = gEntList.FindEntityByName(NULL, "lcs_pre_raid");
+		if (pScene)
+		{
+			variant_t param;
+			param.SetString(MAKE_STRING("OnTrigger3 citizen_raid_doorblocker,StopScripting,,8.5,-1"));
+			pScene->AcceptInput("AddOutput", this, this, param, 0);
+			//go back to scripting after the shot so player can't push the NPC around
+			param.SetString(MAKE_STRING("OnTrigger3 citizen_raid_doorblocker,StartScripting,,14,-1"));
+			pScene->AcceptInput("AddOutput", this, this, param, 0);
+
+		}
+	}
 	//advisor model, same as breen 01
 	else if (!Q_strcmp(pMapName, "ep1_c17_05"))
 	{
