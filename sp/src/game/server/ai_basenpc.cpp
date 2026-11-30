@@ -4006,6 +4006,11 @@ void CAI_BaseNPC::NPCThink( void )
 
 				PostMovement();
 
+				if (CapabilitiesGet() & bits_CAP_ANIMATEDFACE)
+				{
+					ProcessSceneEvents();
+				}
+
 				SetSimulationTime( gpGlobals->curtime );
 			}
 			else

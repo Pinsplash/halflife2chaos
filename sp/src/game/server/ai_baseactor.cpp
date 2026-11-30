@@ -1446,7 +1446,6 @@ void CAI_BaseActor::MaintainLookTargets( float flInterval )
 
 	// ARRGGHHH, this needs to be moved!!!!
 	SetAccumulatedYawAndUpdate( );
-	ProcessSceneEvents( );
 	MaintainTurnActivity( );
 	DoBodyLean( );
 	UpdateBodyControl( );

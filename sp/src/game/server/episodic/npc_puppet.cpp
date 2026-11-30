@@ -86,6 +86,7 @@ void CNPC_Puppet::Spawn( void )
 
 	// Always be scripted
 	SetInAScript( true );
+	CapabilitiesAdd(bits_CAP_ANIMATEDFACE);
 }
 
 //-----------------------------------------------------------------------------
