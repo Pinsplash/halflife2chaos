@@ -3038,6 +3038,17 @@ void CHL2_Player::StartGame()
 			}
 		}
 	}
+	//take scripting flag off of our friendly vort so he'll shoot things when he should
+	else if (!Q_strcmp(pMapName, "ep2_outland_01"))
+	{
+		CBaseEntity* pScene = gEntList.FindEntityByName(NULL, "lcs_vort_rescue");
+		if (pScene)
+		{
+			variant_t param;
+			param.SetString(MAKE_STRING("OnStart vort,StopScripting,,1,-1"));
+			pScene->AcceptInput("AddOutput", this, this, param, 1);
+		}
+	}
 	//never close door to outland 3 to avoid softlock if we get teleported past it in the 2nd visit
 	else if (!Q_strcmp(pMapName, "ep2_outland_02"))
 	{
