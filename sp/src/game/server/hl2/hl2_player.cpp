@@ -3048,6 +3048,15 @@ void CHL2_Player::StartGame()
 			param.SetString(MAKE_STRING("OnStart vort,StopScripting,,1,-1"));
 			pScene->AcceptInput("AddOutput", this, this, param, 1);
 		}
+		//put it back on after freeing player from rubble
+		//this keeps him from turning to face player while calling friends, when he should always face the open
+		CBaseEntity* pRelay = gEntList.FindEntityByName(NULL, "relay_bulleye_dead");
+		if (pRelay)
+		{
+			variant_t param;
+			param.SetString(MAKE_STRING("OnTrigger vort,StartScripting,,0,-1"));
+			pRelay->AcceptInput("AddOutput", this, this, param, 1);
+		}
 	}
 	//never close door to outland 3 to avoid softlock if we get teleported past it in the 2nd visit
 	else if (!Q_strcmp(pMapName, "ep2_outland_02"))
