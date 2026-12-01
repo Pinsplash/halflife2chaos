@@ -1523,7 +1523,9 @@ bool CBaseFlex::ProcessLookAtSceneEvent( CSceneEventInfo *info, CChoreoScene *sc
 		float flMaxIntensity = flDuration < 0.3f ? SimpleSpline( flDuration / 0.3f ) : 1.0f;
 		intensity = clamp( intensity, 0.0f, flMaxIntensity );
 
-		myNpc->AddLookTarget( info->m_hTarget, intensity, 0.1 );
+		//originally this duration was just 0.1, but this was leading to NPCs not actually following look commands
+		//0.1 is just a bit too short because of being quantized to ticks
+		myNpc->AddLookTarget( info->m_hTarget, intensity, 0.12 );
 		if (developer.GetInt() > 0 && scene_showlook.GetBool() && info->m_hTarget)
 		{
 			Vector tmp = info->m_hTarget->EyePosition() - myNpc->EyePosition();
