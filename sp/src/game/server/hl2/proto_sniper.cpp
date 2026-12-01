@@ -999,6 +999,7 @@ void CProtoSniper::Spawn( void )
 	m_flTimeLastAttackedPlayer = 0.0f;
 	m_bWarnedTargetEntity = false;
 	m_bKilledPlayer = false;
+	BaseClass::Spawn();
 }
 
 //-----------------------------------------------------------------------------
