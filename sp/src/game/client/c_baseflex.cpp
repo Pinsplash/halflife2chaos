@@ -1697,16 +1697,6 @@ void C_BaseFlex::ProcessSceneEvents( bool bFlexEvents )
 		return;
 	}
 
-	// slowly decay to netural expression
-
-	if (bFlexEvents && gpGlobals->frametime != 0)
-	{
-		for ( LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
-		{
-			SetFlexWeight( i, GetFlexWeight( i ) * 0.95 );
-		}
-	}
-
 	// Iterate SceneEvents and look for active slots
 	for ( int i = 0; i < m_SceneEvents.Count(); i++ )
 	{
