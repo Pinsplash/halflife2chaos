@@ -900,7 +900,7 @@ void CBaseFlex::ProcessSceneEvents( void )
 	// slowly decay to netural expression
 	for ( LocalFlexController_t i = LocalFlexController_t(0); i < GetNumFlexControllers(); i++)
 	{
-		SetFlexWeight( i, GetFlexWeight( i ) * 0.95 );
+		SetFlexWeight(i, 0);
 	}
 
 	bool bHasForegroundEvents = false;
