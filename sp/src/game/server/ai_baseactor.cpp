@@ -191,38 +191,38 @@ void CAI_BaseActor::SetModel( const char *szModelName )
 {
 	BaseClass::SetModel( szModelName );
 
-	//Init( m_ParameterBodyTransY, "body_trans_Y" );
-	//Init( m_ParameterBodyTransX, "body_trans_X" );
-	//Init( m_ParameterBodyLift, "body_lift" );
-	Init( m_ParameterBodyYaw, "body_yaw" );
-	//Init( m_ParameterBodyPitch, "body_pitch" );
-	//Init( m_ParameterBodyRoll, "body_roll" );
-	Init( m_ParameterSpineYaw, "spine_yaw" );
-	//Init( m_ParameterSpinePitch, "spine_pitch" );
-	//Init( m_ParameterSpineRoll, "spine_roll" );
-	Init( m_ParameterNeckTrans, "neck_trans" );
-	Init( m_ParameterHeadYaw, "head_yaw" );
-	Init( m_ParameterHeadPitch, "head_pitch" );
-	Init( m_ParameterHeadRoll, "head_roll" );
+	//ActorInitPoseParameter( m_ParameterBodyTransY, "body_trans_Y" );
+	//ActorInitPoseParameter( m_ParameterBodyTransX, "body_trans_X" );
+	//ActorInitPoseParameter( m_ParameterBodyLift, "body_lift" );
+	ActorInitPoseParameter( m_ParameterBodyYaw, "body_yaw" );
+	//ActorInitPoseParameter( m_ParameterBodyPitch, "body_pitch" );
+	//ActorInitPoseParameter( m_ParameterBodyRoll, "body_roll" );
+	ActorInitPoseParameter( m_ParameterSpineYaw, "spine_yaw" );
+	//ActorInitPoseParameter( m_ParameterSpinePitch, "spine_pitch" );
+	//ActorInitPoseParameter( m_ParameterSpineRoll, "spine_roll" );
+	ActorInitPoseParameter( m_ParameterNeckTrans, "neck_trans" );
+	ActorInitPoseParameter( m_ParameterHeadYaw, "head_yaw" );
+	ActorInitPoseParameter( m_ParameterHeadPitch, "head_pitch" );
+	ActorInitPoseParameter( m_ParameterHeadRoll, "head_roll" );
 
-	//Init( m_FlexweightMoveRightLeft, "move_rightleft" );
-	//Init( m_FlexweightMoveForwardBack, "move_forwardback" );
-	//Init( m_FlexweightMoveUpDown, "move_updown" );
-	Init( m_FlexweightBodyRightLeft, "body_rightleft" );
-	//Init( m_FlexweightBodyUpDown, "body_updown" );
-	//Init( m_FlexweightBodyTilt, "body_tilt" );
-	Init( m_FlexweightChestRightLeft, "chest_rightleft" );
-	//Init( m_FlexweightChestUpDown, "chest_updown" );
-	//Init( m_FlexweightChestTilt, "chest_tilt" );
-	Init( m_FlexweightHeadForwardBack, "head_forwardback" );
-	Init( m_FlexweightHeadRightLeft, "head_rightleft" );
-	Init( m_FlexweightHeadUpDown, "head_updown" );
-	Init( m_FlexweightHeadTilt, "head_tilt" );
+	//ActorInitFlexWeight( m_FlexweightMoveRightLeft, "move_rightleft" );
+	//ActorInitFlexWeight( m_FlexweightMoveForwardBack, "move_forwardback" );
+	//ActorInitFlexWeight( m_FlexweightMoveUpDown, "move_updown" );
+	ActorInitFlexWeight( m_FlexweightBodyRightLeft, "body_rightleft" );
+	//ActorInitFlexWeight( m_FlexweightBodyUpDown, "body_updown" );
+	//ActorInitFlexWeight( m_FlexweightBodyTilt, "body_tilt" );
+	ActorInitFlexWeight( m_FlexweightChestRightLeft, "chest_rightleft" );
+	//ActorInitFlexWeight( m_FlexweightChestUpDown, "chest_updown" );
+	//ActorInitFlexWeight( m_FlexweightChestTilt, "chest_tilt" );
+	ActorInitFlexWeight( m_FlexweightHeadForwardBack, "head_forwardback" );
+	ActorInitFlexWeight( m_FlexweightHeadRightLeft, "head_rightleft" );
+	ActorInitFlexWeight( m_FlexweightHeadUpDown, "head_updown" );
+	ActorInitFlexWeight( m_FlexweightHeadTilt, "head_tilt" );
 
-	Init( m_ParameterGestureHeight, "gesture_height" );
-	Init( m_ParameterGestureWidth, "gesture_width" );
-	Init( m_FlexweightGestureUpDown, "gesture_updown" );
-	Init( m_FlexweightGestureRightLeft, "gesture_rightleft" );
+	ActorInitPoseParameter( m_ParameterGestureHeight, "gesture_height" );
+	ActorInitPoseParameter( m_ParameterGestureWidth, "gesture_width" );
+	ActorInitFlexWeight( m_FlexweightGestureUpDown, "gesture_updown" );
+	ActorInitFlexWeight( m_FlexweightGestureRightLeft, "gesture_rightleft" );
 }
 
 
@@ -894,16 +894,16 @@ bool CAI_BaseActor::SetAccumulatedYawAndUpdate( void )
 void CAI_BaseActor::UpdateBodyControl( )
 {
 	// FIXME: only during idle, or in response to accel/decel
-	//Set( m_ParameterBodyTransY, Get( m_FlexweightMoveRightLeft ) );
-	//Set( m_ParameterBodyTransX, Get( m_FlexweightMoveForwardBack ) );
-	//Set( m_ParameterBodyLift, Get( m_FlexweightMoveUpDown ) );
-	Set( m_ParameterBodyYaw, Get( m_FlexweightBodyRightLeft ) + m_goalBodyYaw );
-	//Set( m_ParameterBodyPitch, Get( m_FlexweightBodyUpDown ) );
-	//Set( m_ParameterBodyRoll, Get( m_FlexweightBodyTilt ) );
-	Set( m_ParameterSpineYaw, Get( m_FlexweightChestRightLeft ) + m_goalSpineYaw );
-	//Set( m_ParameterSpinePitch, Get( m_FlexweightChestUpDown ) );
-	//Set( m_ParameterSpineRoll, Get( m_FlexweightChestTilt ) );
-	Set( m_ParameterNeckTrans, Get( m_FlexweightHeadForwardBack ) );
+	//ActorSetPoseParameter( m_ParameterBodyTransY, ActorGetFlexWeight( m_FlexweightMoveRightLeft ) );
+	//ActorSetPoseParameter( m_ParameterBodyTransX, ActorGetFlexWeight( m_FlexweightMoveForwardBack ) );
+	//ActorSetPoseParameter( m_ParameterBodyLift, ActorGetFlexWeight( m_FlexweightMoveUpDown ) );
+	ActorSetPoseParameter( m_ParameterBodyYaw, ActorGetFlexWeight( m_FlexweightBodyRightLeft ) + m_goalBodyYaw );
+	//ActorSetPoseParameter( m_ParameterBodyPitch, ActorGetFlexWeight( m_FlexweightBodyUpDown ) );
+	//ActorSetPoseParameter( m_ParameterBodyRoll, ActorGetFlexWeight( m_FlexweightBodyTilt ) );
+	ActorSetPoseParameter( m_ParameterSpineYaw, ActorGetFlexWeight( m_FlexweightChestRightLeft ) + m_goalSpineYaw );
+	//ActorSetPoseParameter( m_ParameterSpinePitch, ActorGetFlexWeight( m_FlexweightChestUpDown ) );
+	//ActorSetPoseParameter( m_ParameterSpineRoll, ActorGetFlexWeight( m_FlexweightChestTilt ) );
+	ActorSetPoseParameter( m_ParameterNeckTrans, ActorGetFlexWeight( m_FlexweightHeadForwardBack ) );
 }
 
 
@@ -955,9 +955,9 @@ void CAI_BaseActor::UpdateHeadControl( const Vector &vHeadTarget, float flHeadIn
 		ConcatTransforms( worldToChest, eyesToWorld, tmpM );
 		MatrixAngles( tmpM, angBias );
 
-		angBias.y -= Get( m_ParameterHeadYaw );
-		angBias.x -= Get( m_ParameterHeadPitch );
-		angBias.z -= Get( m_ParameterHeadRoll );
+		angBias.y -= ActorGetPoseParameter( m_ParameterHeadYaw );
+		angBias.x -= ActorGetPoseParameter( m_ParameterHeadPitch );
+		angBias.z -= ActorGetPoseParameter( m_ParameterHeadRoll );
 
 		/*
 		if ( (m_debugOverlays & OVERLAY_NPC_SELECTED_BIT) )
@@ -1023,7 +1023,7 @@ void CAI_BaseActor::UpdateHeadControl( const Vector &vHeadTarget, float flHeadIn
 	}
 	*/
 
-	flTarget = m_goalHeadCorrection.y + Get( m_FlexweightHeadRightLeft );
+	flTarget = m_goalHeadCorrection.y + ActorGetFlexWeight( m_FlexweightHeadRightLeft );
 	flLimit = ClampWithBias( m_ParameterHeadYaw, flTarget, angBias.y );
 	/*
 	if ( (m_debugOverlays & OVERLAY_NPC_SELECTED_BIT) )
@@ -1031,9 +1031,9 @@ void CAI_BaseActor::UpdateHeadControl( const Vector &vHeadTarget, float flHeadIn
 		Msg( "yaw  %5.1f : (%5.1f : %5.1f) %5.1f (%5.1f)\n", flLimit, m_goalHeadCorrection.y, Get( m_FlexweightHeadRightLeft ), angBias.y, Get( m_ParameterHeadYaw ) );
 	}
 	*/
-	Set( m_ParameterHeadYaw, flLimit );
+	ActorSetPoseParameter( m_ParameterHeadYaw, flLimit );
 
-	flTarget = m_goalHeadCorrection.x + Get( m_FlexweightHeadUpDown );
+	flTarget = m_goalHeadCorrection.x + ActorGetFlexWeight( m_FlexweightHeadUpDown );
 	flLimit = ClampWithBias( m_ParameterHeadPitch, flTarget, angBias.x );
 	/*
 	if ( (m_debugOverlays & OVERLAY_NPC_SELECTED_BIT) )
@@ -1041,9 +1041,9 @@ void CAI_BaseActor::UpdateHeadControl( const Vector &vHeadTarget, float flHeadIn
 		Msg( "pitch %5.1f : (%5.1f : %5.1f) %5.1f (%5.1f)\n", flLimit, m_goalHeadCorrection.x, Get( m_FlexweightHeadUpDown ), angBias.x, Get( m_ParameterHeadPitch ) );
 	}
 	*/
-	Set( m_ParameterHeadPitch, flLimit );
+	ActorSetPoseParameter( m_ParameterHeadPitch, flLimit );
 
-	flTarget = m_goalHeadCorrection.z + Get( m_FlexweightHeadTilt );
+	flTarget = m_goalHeadCorrection.z + ActorGetFlexWeight( m_FlexweightHeadTilt );
 	flLimit = ClampWithBias( m_ParameterHeadRoll, flTarget, angBias.z );
 	/*
 	if ( (m_debugOverlays & OVERLAY_NPC_SELECTED_BIT) )
@@ -1051,7 +1051,7 @@ void CAI_BaseActor::UpdateHeadControl( const Vector &vHeadTarget, float flHeadIn
 		Msg( "roll  %5.1f : (%5.1f : %5.1f) %5.1f (%5.1f)\n", flLimit, m_goalHeadCorrection.z, Get( m_FlexweightHeadTilt ), angBias.z, Get( m_ParameterHeadRoll ) );
 	}
 	*/
-	Set( m_ParameterHeadRoll, flLimit );
+	ActorSetPoseParameter( m_ParameterHeadRoll, flLimit );
 }
 
 
@@ -1456,8 +1456,8 @@ void CAI_BaseActor::MaintainLookTargets( float flInterval )
 
 	// FIXME: make this client side and automatic
 	// set gesture positions
-	Set( m_ParameterGestureHeight, Get( m_FlexweightGestureUpDown ) );
-	Set( m_ParameterGestureWidth, Get( m_FlexweightGestureRightLeft ) );
+	ActorSetPoseParameter( m_ParameterGestureHeight, ActorGetFlexWeight( m_FlexweightGestureUpDown ) );
+	ActorSetPoseParameter( m_ParameterGestureWidth, ActorGetFlexWeight( m_FlexweightGestureRightLeft ) );
 
 	// initialize goal head direction to be current direction - this frames animation layering/pose parameters -  
 	// but with the head controlls removed.

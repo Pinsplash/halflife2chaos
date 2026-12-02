@@ -49,16 +49,16 @@ public:
 
 	// FIXME: this method is lame, isn't there some sort of template thing that would get rid of the Outer pointer?
 
-	void	Init( PoseParameter_t &index, const char *szName ) { index = (PoseParameter_t)LookupPoseParameter( szName ); };
-	void	Set( PoseParameter_t index, float flValue ) { SetPoseParameter( (int)index, flValue ); }
-	float	Get( PoseParameter_t index ) { return GetPoseParameter( (int)index ); }
+	void	ActorInitPoseParameter( PoseParameter_t &index, const char *szName ) { index = (PoseParameter_t)LookupPoseParameter( szName ); };
+	void	ActorSetPoseParameter( PoseParameter_t index, float flValue ) { SetPoseParameter( (int)index, flValue ); }
+	float	ActorGetPoseParameter( PoseParameter_t index ) { return GetPoseParameter( (int)index ); }
 
 	float	ClampWithBias( PoseParameter_t index, float value, float base );
 
 	// Note, you must add all names to this static function in order for Init to work
 	static bool	IsServerSideFlexController( char const *szName );
 
-	void	Init( FlexWeight_t &index, const char *szName ) 
+	void	ActorInitFlexWeight( FlexWeight_t &index, const char *szName ) 
 	{ 
 		// Make this fatal!!!
 		if ( !IsServerSideFlexController( szName ) )
@@ -68,8 +68,8 @@ public:
 
 		index = (FlexWeight_t)FindFlexController( szName ); 
 	}
-	void	Set( FlexWeight_t index, float flValue ) { SetFlexWeight( (LocalFlexController_t)index, flValue ); }
-	float	Get( FlexWeight_t index ) { return GetFlexWeight( (LocalFlexController_t)index ); }
+	void	ActorSetFlexWeight( FlexWeight_t index, float flValue ) { SetFlexWeight( (LocalFlexController_t)index, flValue ); }
+	float	ActorGetFlexWeight( FlexWeight_t index ) { return GetFlexWeight( (LocalFlexController_t)index ); }
 
 
 public:
