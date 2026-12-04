@@ -2423,12 +2423,12 @@ void CNPC_Alyx::Weapon_Drop( CBaseCombatWeapon *pWeapon, const Vector *pvecTarge
 {
 	BaseClass::Weapon_Drop( pWeapon, pvecTarget, pVelocity );
 	//let evil alyx drop gun, cause chaos is funy
-	/*
-	if( pWeapon && pWeapon->ClassMatches( CLASSNAME_ALYXGUN ) )
+	///*
+	if (!m_bChaosSpawned && pWeapon && pWeapon->ClassMatches(CLASSNAME_ALYXGUN))
 	{
 		pWeapon->SUB_Remove();
 	}
-	*/
+	//*/
 	m_WeaponType = WT_NONE;
 }
 
