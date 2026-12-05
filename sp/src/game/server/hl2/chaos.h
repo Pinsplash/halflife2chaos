@@ -172,6 +172,7 @@ public:
 	bool CheckEffectContext();
 	bool DoRestorationAbort();
 	bool WasShufflePicked();
+	bool HaveCratePosition();
 	bool m_bActive = false;
 	int m_nID;
 	//this name changes (i.e. 'Spawn Alyx' from Spawn Random NPC)

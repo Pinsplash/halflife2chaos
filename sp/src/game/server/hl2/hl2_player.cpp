@@ -6563,6 +6563,11 @@ bool CHL2_Player::GroupAlreadyActive(int iEffect)
 	return false;//none in group active
 }
 
+bool CChaosEffect::HaveCratePosition()
+{
+	return m_CratePos.IsValid() && !m_CratePos.IsZero();
+}
+
 bool CChaosEffect::CheckEffectContext()
 {
 	CBasePlayer* pPlayer = UTIL_GetLocalPlayer();
@@ -7297,7 +7302,7 @@ CBaseEntity* CChaosEffect::ChaosSpawnVehicle(const char* className, string_t str
 	{
 		Vector vecOrigin = pPlayer->GetAbsOrigin() + vecForward * flDistAway + Vector(0, 0, flExtraHeight);
 
-		if (m_CratePos != vec3_origin)
+		if (HaveCratePosition())
 			vecOrigin = m_CratePos;
 
 		//see if we're looking at a wall
@@ -7333,7 +7338,7 @@ CBaseEntity* CChaosEffect::ChaosSpawnVehicle(const char* className, string_t str
 }
 bool CChaosEffect::ChaosSpawnWeapon(const char* className, string_t strActualName, int iCount, const char* strAmmoType, const char* strAmmoClass, int iCount2, const char* strAmmoType2, const char* strAmmoClass2)
 {
-	if (m_CratePos != vec3_origin)
+	if (HaveCratePosition())
 	{
 		CBaseEntity* pWeapon = CreateEntityByName(className);
 		if (pWeapon)
@@ -7347,7 +7352,7 @@ bool CChaosEffect::ChaosSpawnWeapon(const char* className, string_t strActualNam
 	else
 	{
 		m_strHudName = strActualName;
-		if (m_CratePos != vec3_origin)
+		if (!HaveCratePosition())
 		{
 			if (iCount)
 				UTIL_GetLocalPlayer()->GiveAmmo(iCount, strAmmoType);
@@ -7836,7 +7841,7 @@ CAI_BaseNPC* CChaosEffect::ChaosSpawnNPC(const char* className, string_t strActu
 	{
 		Vector vecOrigin = pPlayer->GetAbsOrigin() + vecForward * flDistAway + Vector(0, 0, flExtraHeight);
 
-		if (m_CratePos != vec3_origin)
+		if (HaveCratePosition())
 			vecOrigin = m_CratePos;
 
 		trace_t wallTrace;
@@ -8160,14 +8165,14 @@ void CEPullToPlayer::StartEffect()
 		if (gEntList.FindEntityByName(NULL, "chaos_pull_to_player") == NULL)
 		{
 			Vector Pos = pPlayer->GetAbsOrigin() + Vector(0, 0, 32);
-			if (m_CratePos != vec3_origin)
+			if (HaveCratePosition())
 				Pos = m_CratePos;
 			CPhysExplosion* pExplo = (CPhysExplosion*)CBaseEntity::Create("env_physexplosion", Pos, QAngle(0, 0, 0), pPlayer);
 			pExplo->m_damage = sv_gravity.GetFloat() * chaos_pushpull_strength.GetFloat();
 			pExplo->m_radius = 600;
 			pExplo->m_bInvert = true;
 			pExplo->AddSpawnFlags(SF_PHYSEXPLOSION_NODAMAGE);
-			if (m_CratePos == vec3_origin)
+			if (!HaveCratePosition())
 				pExplo->SetParent(pPlayer);
 			pExplo->SetName(MAKE_STRING("chaos_pull_to_player"));
 			pExplo->m_bConstant = true;
@@ -8215,14 +8220,14 @@ void CEPushFromPlayer::StartEffect()
 		if (gEntList.FindEntityByName(NULL, "chaos_push_from_player") == NULL)
 		{
 			Vector Pos = pPlayer->GetAbsOrigin() + Vector(0, 0, 32);
-			if (m_CratePos != vec3_origin)
+			if (HaveCratePosition())
 				Pos = m_CratePos;
 			CPhysExplosion* pExplo = (CPhysExplosion*)CBaseEntity::Create("env_physexplosion", Pos, QAngle(0, 0, 0), pPlayer);
 			pExplo->m_damage = sv_gravity.GetFloat() * chaos_pushpull_strength.GetFloat();
 			pExplo->m_radius = 500;
 			pExplo->m_bInvert = false;
 			pExplo->AddSpawnFlags(SF_PHYSEXPLOSION_NODAMAGE);
-			if (m_CratePos == vec3_origin)
+			if (!HaveCratePosition())
 				pExplo->SetParent(pPlayer);
 			pExplo->SetName(MAKE_STRING("chaos_push_from_player"));
 			pExplo->m_bConstant = true;
@@ -9061,7 +9066,7 @@ void CEBottle::StartEffect()
 	CBaseAnimating* pEnt = (CBaseAnimating*)CreateEntityByName("prop_physics_override");
 	pEnt->SetModel("models/props_junk/garbage_glassbottle003a.mdl");
 	Vector vecOrigin = pPlayer->GetAbsOrigin() + vecForward * 128;
-	if (m_CratePos != vec3_origin)
+	if (HaveCratePosition())
 		vecOrigin = m_CratePos;
 	else
 	{
@@ -9305,7 +9310,7 @@ void CERandomSong::StartEffect()
 	else if (nRandom == 71) sSongName = "*#music/vlvx_song28.mp3";
 	ep.m_pSoundName = sSongName;
 	pPlayer->PrecacheSound(sSongName);//because precaching every single song on spawn is not the winning move
-	if (m_CratePos != vec3_origin && !pPlayer->IsInAVehicle())
+	if (HaveCratePosition() && !pPlayer->IsInAVehicle())
 	{
 		CBaseEntity* pSound = CreateEntityByName("ambient_generic");
 		pSound->EmitSound(filter, pSound->entindex(), ep);
@@ -9389,7 +9394,7 @@ void CEMountedGun::StartEffect()
 	UTIL_TraceLine(UTIL_GetLocalPlayer()->EyePosition(), vecOrigin, MASK_SOLID, &filter, &tr);
 	Vector vecTargetOrigin = tr.endpos - vecForward * 40;
 	QAngle vecAngles(0, pPlayer->GetAbsAngles().y, 0);
-	if (m_CratePos != vec3_origin)
+	if (HaveCratePosition())
 	{
 		vecOrigin = m_CratePos;
 	}
@@ -9998,7 +10003,7 @@ void CEWeaponsDrop::FastThink()
 	VectorAngles(pPlayer->BodyDirection2D(), gunAngles);
 	Vector vecForward;
 	AngleVectors(gunAngles, &vecForward, NULL, NULL);
-	if (m_CratePos != vec3_origin)
+	if (HaveCratePosition())
 	{
 		vecForward = -(pPlayer->EyePosition() - m_CratePos);
 		vecForward.NormalizeInPlace();
@@ -10764,7 +10769,7 @@ void CEMirrorWorld::StopEffect()
 void CENoMouseHorz::StartEffect()
 {
 	engine->ClientCommand(engine->PEntityOfEntIndex(1), "m_chaos_yaw 0.0f;cl_yawspeed 0");
-	if (m_CratePos != vec3_origin)
+	if (HaveCratePosition())
 	{
 		Vector vecForward = -(UTIL_GetLocalPlayer()->EyePosition() - m_CratePos);
 		QAngle angleCamera;
@@ -10783,7 +10788,7 @@ void CENoMouseHorz::StopEffect()
 void CENoMouseVert::StartEffect()
 {
 	engine->ClientCommand(engine->PEntityOfEntIndex(1), "m_chaos_pitch 0.0f;cl_pitchspeed 0");
-	if (m_CratePos != vec3_origin)
+	if (HaveCratePosition())
 	{
 		Vector vecForward = -(UTIL_GetLocalPlayer()->EyePosition() - m_CratePos);
 		QAngle angleCamera;
@@ -10884,7 +10889,7 @@ void CEAspectRatio::StopEffect()
 void CENadeGuns::StartEffect()
 {
 	chaos_replace_bullets_with_grenades.SetValue(1);
-	if (m_CratePos != vec3_origin)
+	if (HaveCratePosition())
 	{
 		Fraggrenade_Create(m_CratePos, vec3_angle, vec3_origin, AngularImpulse(0, 0, 0), NULL, 3, false);
 	}
