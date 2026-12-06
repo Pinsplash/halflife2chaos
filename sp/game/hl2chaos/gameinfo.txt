@@ -1,7 +1,7 @@
 "GameInfo"
 {
-	game 		"HL2 Chaos v1.3"
-	title 		"HL2 Chaos v1.3"
+	game 		"HL2 Chaos v1.4"
+	title 		"HL2 Chaos v1.4"
 	type		singleplayer_only
 
 	FileSystem
