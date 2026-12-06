@@ -81,6 +81,7 @@ public:
 	//grigori must avoid CNPC_PlayerCompanion::OverrideMove because it has code to avoid walking into fire.
 	//grigori intentionally walks through fire in d1_town_02a. if that code activates he acts strangely.
 	virtual bool OverrideMove(float flInterval) { return CAI_PlayerAlly::OverrideMove(flInterval); };
+	virtual bool IsReadinessCapable(void);
 
 	DECLARE_DATADESC();
 
@@ -711,6 +712,13 @@ void CNPC_Monk::InputPerfectAccuracyOff( inputdata_t &inputdata )
 	m_bPerfectAccuracy = false;
 }
 
+//grigori was never meant to use readiness levels, so an animation on d1_town_02 was authored without considering that
+//he would hold the shotgun differently if he could use readiness levels. the result is him quickly moving his arms down.
+//this also fixes the timing of the scene where he shoots the fast headcrab.
+bool CNPC_Monk::IsReadinessCapable(void)
+{
+	return false;
+}
 
 //-----------------------------------------------------------------------------
 //
