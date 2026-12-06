@@ -2943,7 +2943,7 @@ void CSceneEntity::StartEvent( float currenttime, CChoreoScene *scene, CChoreoEv
 		FindNamedActorPointer(actor, vEntList);
 		if (!vEntList.Size())
 		{
-			Warning("CSceneEntity %s unable to find actor named \"%s\" StartEvent\n", STRING(GetEntityName()), actor->GetName());
+			//Warning("CSceneEntity %s unable to find actor named \"%s\" StartEvent\n", STRING(GetEntityName()), actor->GetName());
 			return;
 		}
 		LocalScene_Printf("%s : %8.2f:  start %s\n", STRING(m_iszSceneFile), currenttime, event->GetDescription());
@@ -2987,8 +2987,8 @@ void CSceneEntity::StartEvent( float currenttime, CChoreoScene *scene, CChoreoEv
 					FindNamedEntity(event->GetParameters(), vTargetList, pActor);
 					if (vTargetList.Size())
 						DispatchStartLookAt(scene, pActor, vTargetList[0], event);
-					else
-						Warning("CSceneEntity %s unable to find actor named \"%s\" lookat\n", STRING(GetEntityName()), event->GetParameters());
+					//else
+						//Warning("CSceneEntity %s unable to find actor named \"%s\" lookat\n", STRING(GetEntityName()), event->GetParameters());
 				}
 			}
 			break;
@@ -3038,7 +3038,7 @@ void CSceneEntity::StartEvent( float currenttime, CChoreoScene *scene, CChoreoEv
 					}
 					else
 					{
-						Warning("CSceneEntity %s unable to find actor named \"%s\" moveto\n", STRING(GetEntityName()), event->GetParameters());
+						//Warning("CSceneEntity %s unable to find actor named \"%s\" moveto\n", STRING(GetEntityName()), event->GetParameters());
 					}
 				}
 			}
@@ -3050,8 +3050,8 @@ void CSceneEntity::StartEvent( float currenttime, CChoreoScene *scene, CChoreoEv
 					FindNamedEntity(event->GetParameters(), vTargetList, pActor);
 					if (vTargetList.Size())
 						DispatchStartFace(scene, pActor, vTargetList[0], event);
-					else
-						Warning("CSceneEntity %s unable to find actor named \"%s\" face\n", STRING(GetEntityName()), event->GetParameters());
+					//else
+						//Warning("CSceneEntity %s unable to find actor named \"%s\" face\n", STRING(GetEntityName()), event->GetParameters());
 				}
 			}
 			break;
@@ -3514,7 +3514,7 @@ bool CSceneEntity::CheckEvent( float currenttime, CChoreoScene *scene, CChoreoEv
 				FindNamedActorPointer(actor, vEntList);
 				if (!vEntList.Size())
 				{
-					Warning("CSceneEntity %s unable to find actor \"%s\"\n", STRING(GetEntityName()), actor->GetName());
+					//Warning("CSceneEntity %s unable to find actor \"%s\"\n", STRING(GetEntityName()), actor->GetName());
 					return true;
 				}
 				//if any clone has completed the task, return true
