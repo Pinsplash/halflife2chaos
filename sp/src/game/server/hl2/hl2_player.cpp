@@ -548,6 +548,15 @@ CON_COMMAND(chaos_pick_random_effect, "Randomly picks an effect under normal rul
 		}
 	}
 }
+CON_COMMAND(resetspeedmod, "")
+{
+	CBasePlayer* pPlayer = UTIL_GetLocalPlayer();
+	if (pPlayer)
+	{
+		pPlayer->SetLaggedMovementValue(1);
+		pPlayer->SetChaosLaggedMovementValue(1);
+	}
+}
 CON_COMMAND(chaos_vote_internal_poll, "used by an external client. returns vote number and possible choices for this vote")
 {
 	if (!g_ChaosEffects.Size())
